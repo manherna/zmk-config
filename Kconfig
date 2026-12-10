@@ -1,0 +1,15 @@
+config ZMK_BATTERY_LIION_CURVE
+    bool "Battery level from a Li-ion discharge curve"
+    default y
+    depends on DT_HAS_ZMK_BATTERY_LIION_CURVE_ENABLED
+    select SENSOR
+    help
+      Driver for zmk,battery-liion-curve: converts battery voltage to a
+      percentage with a Li-ion discharge curve and smoothing.
+
+config ZMK_BATTERY_LIION_CURVE_INIT_PRIORITY
+    int "Li-ion curve battery sensor init priority"
+    default 91
+    depends on ZMK_BATTERY_LIION_CURVE
+    help
+      Must be higher than the voltage source's priority (SENSOR_INIT_PRIORITY).

@@ -1,0 +1,14 @@
+/*
+ * Report battery level from a Li-ion discharge curve (see src/battery_liion_curve.c)
+ * instead of ZMK's straight-line voltage estimate. Reads the Xiao's vbatt sensor.
+ */
+/ {
+    chosen {
+        zmk,battery = &vbatt_curve;
+    };
+
+    vbatt_curve: vbatt_curve {
+        compatible = "zmk,battery-liion-curve";
+        voltage-source = <&vbatt>;
+    };
+};

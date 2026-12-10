@@ -1,0 +1,24 @@
+description: |
+  Battery state of charge from a Li-ion discharge curve. Reads the voltage from
+  another battery sensor (e.g. a zmk,battery-voltage-divider) and converts it
+  with a lookup table, skipping radio-induced dips and smoothing the result.
+
+compatible: "zmk,battery-liion-curve"
+
+properties:
+  voltage-source:
+    type: phandle
+    required: true
+    description: Battery sensor that provides SENSOR_CHAN_GAUGE_VOLTAGE.
+
+  samples:
+    type: int
+    default: 3
+    description: Quick voltage samples per reading; the highest one is used.
+
+  smoothing:
+    type: int
+    default: 4
+    description: |
+      Moving-average factor: each new reading moves the average by 1/smoothing
+      of the difference. 1 disables smoothing.
