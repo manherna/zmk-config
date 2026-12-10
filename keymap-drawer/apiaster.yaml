@@ -1,0 +1,269 @@
+layout: {zmk_keyboard: apiaster}
+layers:
+  qwerty:
+  - ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', Q, W]
+  - - E
+    - R
+    - T
+    - Y
+    - U
+    - I
+    - O
+    - P
+    - TAB
+    - {t: A, h: LALT}
+    - {t: S, h: LGUI}
+    - {t: D, h: LSHFT}
+  - - {t: F, h: LCTRL}
+    - G
+    - H
+    - {t: J, h: RCTRL}
+    - {t: K, h: RSHFT}
+    - {t: L, h: RGUI}
+    - {t: ;, h: RALT}
+    - ENTER
+    - \
+    - Z
+    - X
+    - C
+  - [V, B, N, M, ',', ., /, '''', lower, SPACE, ESC, DEL]
+  - [BSPC, raise]
+  lower:
+  - [F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, '1', '2']
+  - - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '0'
+    - F1
+    - {t: '!', h: LALT}
+    - {t: '@', h: LGUI}
+    - {t: '#', h: LSHFT}
+  - - {t: $, h: LCTRL}
+    - '%'
+    - ^
+    - {t: '&', h: RCTRL}
+    - {t: '*', h: RSHFT}
+    - {t: (, h: RGUI}
+    - {t: ), h: RALT}
+    - F12
+    - '|'
+    - '='
+    - '-'
+    - +
+  - - '{'
+    - '}'
+    - '['
+    - ']'
+    - ;
+    - ':'
+    - '`'
+    - \
+    - {type: held}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  raise:
+  - - MUTE
+    - VOL UP
+    - VOL DN
+    - BRI UP
+    - BRI DN
+    - {t: BT, h: '0'}
+    - {t: BT, h: '1'}
+    - {t: BT, h: '2'}
+    - {t: BT, h: '3'}
+    - {t: BT, h: '4'}
+    - PREV
+    - RW
+  - [PP, FF, NEXT, PG UP, PG DN, HOME, END, BT CLR, '&td_rst', CLCK, INS, PSCRN]
+  - - CMENU
+    - '&studio_unlock'
+    - LEFT
+    - DOWN
+    - UP
+    - RIGHT
+    - '&soft_off'
+    - '&td_rst'
+    - {t: WASD-gaming, h: toggle}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - GLOBE
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - PWR
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {type: held}
+  WASD-gaming:
+  - ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '6', Q]
+  - [W, E, R, Y, U, I, O, P, TAB, LSHFT, A, S]
+  - [D, F, H, J, K, L, ;, ENTER, LALT, LCTRL, Z, X]
+  - [C, V, N, M, ',', ., /, '''', WASD-gaming-extra, SPACE, ESC, '&wasdt']
+  - ['', raise-in-game]
+  WASD-gaming-extra:
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - Y
+    - H
+    - F1
+    - F2
+    - F3
+    - F4
+    - F5
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - T
+    - F6
+    - F7
+    - F8
+    - F9
+    - F10
+    - LALT
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - G
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - B
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {type: held}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  WASD-typing_macro:
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - '&wasdt'
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  raise-in-game:
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: qwerty, h: toggle}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {type: held}
