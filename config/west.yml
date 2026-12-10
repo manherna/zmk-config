@@ -8,14 +8,21 @@ manifest:
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
     - name: munnich
       url-base: https://github.com/nmunnich
+    - name: caksoylar
+      url-base: https://github.com/caksoylar
   projects:
+    # Pinned here so it overrides the main-branch copy the apiaster module imports;
+    # its main branch does not build against ZMK v0.3.
+    - name: zmk-rgbled-widget
+      remote: caksoylar
+      revision: v0.3
     - name: zmk
       remote: zmkfirmware
       revision: v0.3
       import: app/west.yml
     - name: zmk-apiaster-module
       remote: munnich
-      revision: main
+      revision: 4279902af1c2130ab1a2ec23e916239b090780ff # main as of 2025-03-30
       import: config/west.yml
   self:
     path: config
