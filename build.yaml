@@ -27,6 +27,8 @@ include:
     artifact-name: apiaster-xiao-ble-studio
   - board: xiao_ble//zmk
     shield: apiaster_left rgbled_adapter
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: apiaster-left-xiao-ble
   - board: xiao_ble//zmk
     shield: apiaster_left rgbled_adapter

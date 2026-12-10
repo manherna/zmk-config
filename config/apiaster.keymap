@@ -8,6 +8,15 @@
 #define WASD 3
 #define EXTRA_WASD 4
 #define WASD_TYPE 5
+#define GAME_RAISE 6
+
+// Soft off (Raise + ;): hold 2 s to turn both halves off. Wake each half with
+// one press of its RST button. The hold applies to both halves: by default the
+// right half would switch off immediately on press.
+&soft_off {
+    hold-time-ms = <2000>;
+    /delete-property/ split-peripheral-off-on-press;
+};
 
 #define KEYS_L 0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 25 32 33 34 35 36 37
 #define KEYS_R 5 6 7 8 9 15 16 17 18 19 26 27 28 29 30 31 38 39 40 41 42 43
@@ -80,11 +89,11 @@
         lower_layer {
             display-name = "lower";
 // ------------------------------------------------------------------------------------------------------------
-// |       |  F1 |  F2 |  F3  |  F4  |  F5  |                   |  F6  |  F7   |  F8   |  F9  |  F10  |       |
-// |       |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   |       |
-// |   `   |  !  |  @  |  #   |  $   |  %   |                   |  ^   |  &    |  *    |  (   |   )   |  F11  |
-// |   |   |  =  |  -  |  +   |  {   |  }   |                   |  [   |  ]    |  ;    |  :   |   \   |  F12  |
-//               |     |      |      |      |        |  |       |      |       |       |      |
+//         |  F2   |  F3   |    F4   |   F5   |  F6   |              |  F7 |   F8   |    F9   |  F10  |  F11  |
+//         |   1   |   2   |    3    |   4    |   5   |              |  6  |   7    |    8    |   9   |   0   |
+// |  F1   | ALT/! | GUI/@ | SHIFT/# | CTRL/$ |   %   |              |  ^  | CTRL/& | SHIFT/* | GUI/( | ALT/) |  F12  |
+// |   |   |   =   |   -   |    +    |   {    |   }   |              |  [  |   ]    |    ;    |   :   |   `   |   \   |
+//                                   |        |       |     |  |     |     |        |
             bindings = <
          &kp F2        &kp F3      &kp F4         &kp F5         &kp F6                  &kp F7    &kp F8         &kp F9          &kp F10       &kp F11
          &kp N1        &kp N2      &kp N3         &kp N4         &kp N5                  &kp N6    &kp N7         &kp N8          &kp N9        &kp N0
@@ -99,14 +108,15 @@
 // ------------------------------------------------------------------------------------------------------------
 //         | MUTE | VOL+   |  VOL-   | BRI+        |  BRI-  |                |  BT 0 | BT 1 |  BT 2   | BT 3 | BT 4     |
 //         | PREV | REWIND | PAUSE   | FASTFORWARD |  NEXT  |                | PGUP  | PGDN |  HOME   | END  | BT CLEAR |
-// | reset | CAPS | INS    | PRNTSCR | MENU        | studio |                | <-    |   v  |   ^     |  ->  |  off     | reset |
-// |       |      |        |         | WASD        |  boot  |                | boot  |      |         |      |  POWER   | reset |
+// | RST*  | CAPS | INS    | PRNTSCR | MENU        | studio |                | <-    |   v  |   ^     |  ->  | OFF 2s   | RST*  |
+// | GAME  |      |        |         |             |        |                | GLOBE |      |         |      |  POWER   |       |
 //                                   |             |        |      |  |      |       |      |
+// RST* = tap dance for the half it is on: 1 tap = reset, 2 quick taps = bootloader
             bindings = <
           &kp C_MUTE &kp C_VOL_UP &kp C_VOL_DN &kp C_BRI_UP &kp  C_BRI_DN                &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
           &kp C_PREV &kp C_RW     &kp C_PP     &kp C_FF     &kp C_NEXT                   &kp PG_UP    &kp PG_DN     &kp HOME       &kp END      &bt BT_CLR
-&sys_reset &kp CLCK   &kp INS      &kp PSCRN    &kp K_CMENU  &studio_unlock               &kp LEFT    &kp DOWN     &kp UP     &kp RIGHT    &soft_off   &sys_reset
-&trans    &trans     &trans       &trans  &to WASD     &bootloader                  &bootloader  &trans       &trans       &trans       &kp C_PWR   &trans
+&td_rst   &kp CLCK   &kp INS      &kp PSCRN    &kp K_CMENU  &studio_unlock               &kp LEFT    &kp DOWN     &kp UP     &kp RIGHT    &soft_off   &td_rst
+&to WASD  &trans     &trans       &trans  &trans       &trans                       &kp GLOBE    &trans       &trans       &trans       &kp C_PWR   &trans
                                                &trans       &trans         &trans &trans &trans       &trans
             >;
         };
@@ -114,12 +124,18 @@
 
         wasd_layer {
             display-name = "WASD-gaming";
+// ------------------------------------------------------------------------------------------------------------
+//         |   1   |   2   |    3    |   4    |   5   |              |  6  |   7    |    8    |   9   |   0   |
+//         |   6   |   Q   |    W    |   E    |   R   |              |  Y  |   U    |    I    |   O   |   P   |
+// |  TAB  | SHIFT |   A   |    S    |   D    |   F   |              |  H  |   J    |    K    |   L   |   ;   | ENTER |
+// |  ALT  | CTRL  |   Z   |    X    |   C    |   V   |              |  N  |   M    |    ,    |   .   |   /   |   '   |
+//                                   | EXTRA  | SPACE | ESC |  | TYPE|     | RAISE  |
             bindings = <
           &kp N1     &kp N2   &kp N3   &kp N4   &kp N5                             &kp N6    &kp N7      &kp N8      &kp N9     &kp N0
           &kp N6     &kp Q    &kp W    &kp E    &kp R                              &kp Y     &kp U       &kp I       &kp O      &kp P
 &kp TAB   &kp LSHFT  &kp A    &kp S    &kp D    &kp F                              &kp H     &kp J       &kp K       &kp L      &kp SEMI &kp ENTER
 &kp LALT     &kp LCTRL  &kp Z    &kp X    &kp C    &kp V                              &kp N     &kp M       &kp COMMA   &kp DOT    &kp FSLH      &kp SQT
-                                       &mo EXTRA_WASD &kp SPACE &kp ESC   &wasdt  &none  &none
+                                       &mo EXTRA_WASD &kp SPACE &kp ESC   &wasdt  &none  &mo GAME_RAISE
             >;
         };
 
@@ -128,8 +144,8 @@
 // ---------------------------------------------------
 //         |      |       |     |   Y  |  H   |                |  F1   |  F2   |  F3   |  F4  |   F5     |
 //         |      |       |     |      |  T   |                |  F6   |  F7   |  F8   |  F9  |   F10    |
-// |  ALT  |      |       |     |      |  G   |                | <-    |   v   |   ^   |  ->  |   off    | reset |
-// |       |      |       |     |      |  B   |                | boot  |       |       |      |   POWER  | reset |
+// |  ALT  |      |       |     |      |  G   |                |       |       |       |      |          |       |
+// |       |      |       |     |      |  B   |                |       |       |       |      |          |       |
 //                              |      |      |      |  |      |       |       |       |
             bindings = <
           &trans     &trans   &trans   &kp Y    &kp H                  &kp F1    &kp F2  &kp F3  &kp F4  &kp F5
@@ -142,17 +158,34 @@
         wasd_type_layer {
             display-name = "WASD-typing_macro";
 // ---------------------------------------------------
-//         |      |       |     |   Y  |  H   |
-//         |      |       |     |      |  T   |
-// |  ALT  |      |       |     |      |  G   |
-// |       |      |       |     |      |  B   |
-//                              |      |      |        |
+// Typing mode while gaming: every key falls through to qwerty, except
+// TYPE (left key of the right thumb cluster), which switches back to WASD.
+//                              |      |      |      |  | TYPE |       |       |
             bindings = <
           &trans     &trans   &trans   &trans   &trans                 &trans    &trans  &trans  &trans  &trans
           &trans     &trans   &trans   &trans   &trans                 &trans    &trans  &trans  &trans  &trans
 &trans    &trans     &trans   &trans   &trans   &trans                 &trans    &trans  &trans  &trans  &trans   &trans
 &trans    &trans     &trans   &trans   &trans   &trans                 &trans    &trans  &trans  &trans  &trans   &trans
                                        &trans   &trans  &trans  &wasdt &trans    &trans
+            >;
+        };
+
+        gaming_raise_layer {
+            display-name = "raise-in-game";
+// ---------------------------------------------------
+// Held with the Raise key while in WASD gaming mode: | exits gaming back to qwerty.
+// Every other key falls through to the gaming layer.
+//         |      |       |     |      |      |                |       |       |       |      |          |
+//         |      |       |     |      |      |                |       |       |       |      |          |
+// |       |      |       |     |      |      |                |       |       |       |      |          |       |
+// | EXIT  |      |       |     |      |      |                |       |       |       |      |          |       |
+//                              |      |      |      |  |      |       | (held)|
+            bindings = <
+          &trans     &trans   &trans   &trans   &trans                 &trans    &trans  &trans  &trans  &trans
+          &trans     &trans   &trans   &trans   &trans                 &trans    &trans  &trans  &trans  &trans
+&trans    &trans     &trans   &trans   &trans   &trans                 &trans    &trans  &trans  &trans  &trans   &trans
+&to BASE  &trans     &trans   &trans   &trans   &trans                 &trans    &trans  &trans  &trans  &trans   &trans
+                                       &trans   &trans  &trans  &trans &trans    &trans
             >;
         };
 
